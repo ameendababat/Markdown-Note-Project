@@ -1,0 +1,8 @@
+ENV_PATH = ".env"
+ENCRYPTING_ALGORITHM = "RS256"
+NOTIFICATION_SECRET_NAME = "notification"
+REFRESH_TOKEN  = "refresh_token"
+SERVICE_NAME = "markdown-notes-service"
+SCHEMA_NAME = "markdown_notes"
+ACCESS_TOKEN_EXPIRE_MINUTES = 30
+REFRESH_TOKEN_EXPIRE_DAYS = 7

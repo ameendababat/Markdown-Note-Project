@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "9000:9000"
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_DATABASE=markdown_notes_db
+      - DB_USERNAME=postgres
+      - DB_PASSWORD=root
+      - SECRET_KEY=22a3c3212900ba493e45e5cf1fefcd4aec98df20278e17fad985a93787441c38
+    depends_on:
+      - db
+    volumes:
+      - .:/app
+    command: uvicorn main:app --host 0.0.0.0 --port 9000 --reload
+
+  db:
+    image: postgres:13
+    environment:
+      - POSTGRES_DB=markdown_notes_db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=root
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
